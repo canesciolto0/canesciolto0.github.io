@@ -143,11 +143,15 @@
   .p-senhal .sound{background:#d9a89a;color:#2b2230}
 
   /* App regali */
-  .p-regali{background:#4743d8;color:#fff;--rule:rgba(255,204,51,.7)}
+  .p-senhal{margin-bottom:0}
+  .p-regali{margin-top:0;color:#fff;--rule:rgba(255,204,51,.7);
+    background:linear-gradient(180deg,#2b2230 0%,#3b3384 12%,#4743d8 26%,#4743d8 70%,#2a2878 86%,#0b0b0d 100%)}
   .p-regali::before{content:"";position:absolute;inset:0;opacity:.18;
     background-image:radial-gradient(#fff 2px,transparent 2.5px),radial-gradient(#ffcc33 2px,transparent 2.5px);
-    background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
-  .p-regali .wrap{position:relative}
+    background-size:46px 46px,46px 46px;background-position:0 0,23px 23px;
+    -webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 28%,#000 68%,transparent 92%);
+            mask-image:linear-gradient(180deg,transparent 8%,#000 28%,#000 68%,transparent 92%)}
+  .p-regali .wrap{position:relative;padding-top:170px;padding-bottom:170px}
   .p-regali .brandname{font-family:"Caprasimo",Georgia,serif;font-size:30px;margin:0 0 22px}
   .p-regali .claim{font-family:"Caprasimo",Georgia,serif;font-size:clamp(46px,5.8vw,80px);line-height:1;letter-spacing:-.01em}
   .p-regali .claim mark{background:#ffcc33;color:#17163a;padding:0 .18em;border-radius:12px;display:inline-block;transform:rotate(-2deg);
@@ -216,6 +220,7 @@
     .row .badge{grid-column:3;grid-row:1}
     .row .arr{display:none}
     .panel .wrap,.panel.flip .wrap{grid-template-columns:1fr;gap:56px;padding-top:80px;padding-bottom:90px}
+    .p-regali.flip .wrap{padding-top:150px;padding-bottom:150px}
     .panel.flip .stage{order:0}
     .feats,.p-game .feats{grid-template-columns:1fr;gap:14px}
     .p-game{min-height:0}
