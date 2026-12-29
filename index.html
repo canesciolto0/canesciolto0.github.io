@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canesciolto0 · App mobile e giochi</title>
+<meta name="description" content="Portfolio di app mobile e giochi indipendenti: Senhal, App regali, Gioco container.">
+<link rel="icon" href="img/senhal-icona.png">
+<style>
+  @font-face{font-family:"Anton";src:url(fonts/Anton-Regular.ttf) format("truetype");font-display:swap}
+  @font-face{font-family:"Caprasimo";src:url(fonts/Caprasimo-Regular.ttf) format("truetype");font-display:swap}
+
+  :root{
+    --ink:#0b0b0d; --ink2:#131316; --line:rgba(255,255,255,.09);
+    --paper:#f4f1ec; --text:#f2f0ee; --muted:#a3a1a8; --accent:#ff6b4a;
+    --display:"Anton",Impact,"Arial Narrow",sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    --max:1240px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img,video{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 36px}
+  .display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+
+  /* ---------- intestazione ---------- */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(11,11,13,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:17px}
+  .brand b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent);
+    color:var(--ink);font-family:var(--display);font-size:15px;font-weight:400}
+  nav{display:flex;align-items:center;gap:30px}
+  nav a{font-size:14px;color:var(--muted);transition:color .15s}
+  nav a:hover{color:var(--text)}
+  nav a.cta{color:var(--ink);background:var(--text);padding:9px 16px;border-radius:99px;font-weight:600}
+  nav a.cta:hover{background:#fff}
+
+  /* ---------- apertura ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(700px 500px at 78% 40%,rgba(255,107,74,.20),transparent 65%),
+      radial-gradient(600px 500px at 95% 90%,rgba(71,67,216,.28),transparent 70%),
+      radial-gradient(500px 400px at 60% 10%,rgba(217,168,154,.14),transparent 70%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%}
+  .hero .kicker{color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+  .hero .kicker::before{content:"";width:28px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(54px,6.4vw,96px);margin:0 0 28px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .sub{font-size:19px;color:var(--muted);max-width:500px;margin:0 0 40px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;
+    transition:transform .15s,background .15s,border-color .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-accent{background:var(--accent);color:var(--ink)}
+  .btn-light{background:var(--text);color:var(--ink)}
+  .btn-line{border:1.5px solid rgba(255,255,255,.22)}
+  .btn-line:hover{border-color:rgba(255,255,255,.5)}
+
+  .collage{position:relative;height:620px}
+  .collage .ph{position:absolute;width:215px;aspect-ratio:9/19.5;border-radius:34px;overflow:hidden;background:#000;
+    border:8px solid #050506;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+  .collage .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .collage .p1{left:24%;top:10px;transform:rotate(-7deg);z-index:2}
+  .collage .p2{right:0;top:80px;transform:rotate(6deg);z-index:3}
+  .collage .game{position:absolute;left:0;bottom:30px;width:60%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;
+    z-index:4;box-shadow:0 30px 70px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);transform:rotate(-4deg)}
+  .collage .game img{width:100%;height:100%;object-fit:cover;filter:brightness(1.6) contrast(1.05)}
+  .sticker{position:absolute;z-index:4;font-family:var(--display);text-transform:uppercase;font-size:20px;line-height:1;
+    padding:12px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .st1{left:14%;top:0;background:#d9a89a;color:#2b2230;transform:rotate(-9deg)}
+  .st2{right:-6px;top:50px;background:#ffcc33;color:#17163a;transform:rotate(7deg)}
+  .st3{left:4%;bottom:8px;z-index:5;background:var(--text);color:var(--ink);transform:rotate(-3deg)}
+
+  /* ---------- nastro ---------- */
+  .ticker{background:var(--accent);color:var(--ink);overflow:hidden;border-block:1px solid rgba(0,0,0,.2)}
+  .ticker .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+  .ticker span{font-family:var(--display);text-transform:uppercase;font-size:26px;padding:16px 0;white-space:nowrap}
+  .ticker span::after{content:"✦";margin:0 28px;font-size:18px;vertical-align:4px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- indice ---------- */
+  .index{padding:120px 0 100px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+  .head h2{font-size:clamp(44px,6vw,84px);margin:0}
+  .head p{color:var(--muted);max-width:380px;margin:0}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:70px 1.3fr 1fr 1fr 40px;align-items:center;gap:20px;
+    padding:26px 8px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+  .row:hover{background:rgba(255,255,255,.03);padding-left:18px}
+  .row .n{font-family:var(--display);font-size:22px;color:var(--muted)}
+  .row .name{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.4vw,44px);line-height:1}
+  .row .cat{color:var(--muted);font-size:15px}
+  .badge{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 12px;border-radius:99px;border:1px solid currentColor}
+  .b-test{color:#7fd8a6}.b-dev{color:#ffcc33}
+  .row .arr{font-size:22px;color:var(--muted);transition:transform .2s,color .2s}
+  .row:hover .arr{transform:translateX(6px);color:var(--accent)}
+
+  /* ---------- separatore di categoria ---------- */
+  .cat-band{padding:90px 0 40px}
+  .cat-band .wrap{display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--line);padding-bottom:24px}
+  .cat-band .num{font-family:var(--display);font-size:28px;color:var(--accent)}
+  .cat-band h2{font-size:clamp(52px,8vw,110px);margin:0}
+  .cat-band p{margin:0 0 0 auto;color:var(--muted);max-width:340px;font-size:15px}
+
+  /* ---------- pannelli prodotto ---------- */
+  .panel{position:relative;margin:40px 0;overflow:hidden}
+  .panel .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding-top:100px;padding-bottom:100px}
+  .panel.flip .wrap{grid-template-columns:.9fr 1.1fr}
+  .panel.flip .stage{order:-1}
+  .panel .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .chip{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+  .claim{margin:0 0 24px}
+  .panel .lead{font-size:18px;max-width:520px;margin:0 0 36px;opacity:.85}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0 0 36px;padding:0;list-style:none}
+  .feats li{padding-top:16px;border-top:2px solid currentColor;font-size:14px;line-height:1.5}
+  .feats b{display:block;font-size:16px;margin-bottom:4px}
+  .feats li{border-top-color:var(--rule)}
+  .stage{display:flex;justify-content:center;position:relative}
+  .phone{position:relative;z-index:1;width:290px;aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#000;
+    border:9px solid #050506;box-shadow:0 50px 100px rgba(0,0,0,.45)}
+  .phone video{width:100%;height:100%;object-fit:cover;cursor:pointer}
+  .sound{position:absolute;z-index:2;bottom:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:0;cursor:pointer;font-family:var(--sans)}
+  .note{font-size:13px;opacity:.6;margin:0}
+
+  /* Senhal */
+  .p-senhal{background:#2b2230;color:#f3eae6;--rule:rgba(217,168,154,.5)}
+  .p-senhal::before{content:"";position:absolute;right:-200px;top:-200px;width:700px;height:700px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,168,154,.22),transparent 65%)}
+  .p-senhal .logo{width:210px;margin-bottom:34px}
+  .p-senhal .claim{font-size:clamp(48px,6.2vw,88px);color:#f3eae6}
+  .p-senhal .claim span{color:#d9a89a}
+  .p-senhal .chip{background:rgba(243,234,230,.1);color:#f3eae6}
+  .p-senhal .chip.hot{background:#d9a89a;color:#2b2230}
+  .p-senhal .sound{background:#d9a89a;color:#2b2230}
+
+  /* App regali */
+  .p-regali{background:#4743d8;color:#fff;--rule:rgba(255,204,51,.7)}
+  .p-regali::before{content:"";position:absolute;inset:0;opacity:.18;
+    background-image:radial-gradient(#fff 2px,transparent 2.5px),radial-gradient(#ffcc33 2px,transparent 2.5px);
+    background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
+  .p-regali .wrap{position:relative}
+  .p-regali .brandname{font-family:"Caprasimo",Georgia,serif;font-size:30px;margin:0 0 22px}
+  .p-regali .claim{font-family:"Caprasimo",Georgia,serif;font-size:clamp(46px,5.8vw,80px);line-height:1;letter-spacing:-.01em}
+  .p-regali .claim mark{background:#ffcc33;color:#17163a;padding:0 .18em;border-radius:12px;display:inline-block;transform:rotate(-2deg);
+    box-shadow:0 8px 0 rgba(0,0,0,.18)}
+  .p-regali .chip{background:rgba(255,255,255,.14);color:#fff}
+  .p-regali .chip.hot{background:#ffcc33;color:#17163a}
+  .p-regali .sound{background:#ffcc33;color:#17163a}
+  .p-regali .phone{transform:rotate(3deg)}
+
+  /* Gioco */
+  .p-game{color:#fff;min-height:760px;display:flex;align-items:center;--rule:rgba(255,255,255,.35)}
+  .p-game .bg{position:absolute;inset:0;z-index:0}
+  .p-game .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.8)}
+  .p-game .bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(8,8,9,.96) 0%,rgba(8,8,9,.85) 42%,rgba(8,8,9,.2) 100%),
+               linear-gradient(0deg,rgba(8,8,9,.9),transparent 40%)}
+  .p-game .wrap{position:relative;z-index:1;grid-template-columns:1fr;width:100%}
+  .p-game .content{max-width:620px}
+  .p-game .claim{font-size:clamp(56px,7.6vw,110px)}
+  .p-game .claim span{color:var(--accent)}
+  .p-game .chip{background:rgba(255,255,255,.12)}
+  .p-game .chip.hot{background:var(--accent);color:var(--ink)}
+  .p-game .feats{grid-template-columns:repeat(3,1fr)}
+
+  /* ---------- numeri ---------- */
+  .stats{padding:110px 0;border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:0 28px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-family:var(--display);font-size:clamp(64px,8vw,112px);line-height:1;color:var(--text)}
+  .stat span{color:var(--muted);font-size:15px}
+
+  /* ---------- contatti ---------- */
+  .contact{padding:130px 0;text-align:center;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:auto 0 -300px;margin:auto;width:900px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,107,74,.22),transparent 65%);z-index:-1}
+  .contact .kicker{color:var(--accent);margin-bottom:22px}
+  .contact h2{font-size:clamp(52px,8vw,120px);margin:0 0 26px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 40px;font-size:18px}
+  .contact .actions{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:#6f6d75;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* ---------- comparsa allo scorrimento ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .ticker .track{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- schermi stretti ---------- */
+  @media (max-width:980px){
+    .wrap{padding:0 22px}
+    nav a:not(.cta){display:none}
+    .hero{min-height:auto;padding:110px 0 70px}
+    .hero .wrap{grid-template-columns:1fr}
+    .collage{height:520px;max-width:520px;width:100%;margin:10px auto 0}
+    .collage .ph{width:190px}
+    .head,.cat-band .wrap{flex-direction:column;align-items:flex-start;gap:12px}
+    .cat-band p{margin:0}
+    .row{grid-template-columns:44px 1fr auto;row-gap:6px}
+    .row .cat{grid-column:2}
+    .row .badge{grid-column:3;grid-row:1}
+    .row .arr{display:none}
+    .panel .wrap,.panel.flip .wrap{grid-template-columns:1fr;gap:56px;padding-top:80px;padding-bottom:90px}
+    .panel.flip .stage{order:0}
+    .feats,.p-game .feats{grid-template-columns:1fr;gap:14px}
+    .p-game{min-height:0}
+    .p-game .bg::after{background:linear-gradient(0deg,rgba(8,8,9,.97) 35%,rgba(8,8,9,.55))}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:44px}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+  }
+  @media (max-width:520px){
+    .collage{height:440px}
+    .collage .ph{width:165px;border-radius:26px;border-width:6px}
+    .sticker{font-size:16px;padding:9px 12px}
+  }
+</style>
+</head>
+<body id="top">
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>C</b>canesciolto0</a>
+    <nav>
+      <a href="#app">App mobile</a>
+      <a href="#giochi">Giochi</a>
+      <a href="#progetti">Progetti</a>
+      <a class="cta" href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- APERTURA -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Portfolio · App mobile e giochi</p>
+        <h1 class="display">Software<br>che rispetta<br><em>chi lo usa.</em></h1>
+        <p class="sub">Progetto e sviluppo app per Android e giochi per il browser. Dati sul dispositivo,
+          nessun account obbligatorio, nessuna pubblicità.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="#progetti">Scopri i progetti ↓</a>
+          <a class="btn btn-line" href="#contatti">Prova in anteprima</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="game"><img src="img/horror.jpg" alt=""></div>
+        <div class="ph p1"><img src="img/senhal.jpg" alt=""></div>
+        <div class="ph p2"><img src="img/regali-app.jpg" alt=""></div>
+        <span class="sticker st1">Senhal</span>
+        <span class="sticker st2">App regali</span>
+        <span class="sticker st3">Gioco container</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NASTRO -->
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Android</span><span>Nel browser</span>
+      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Android</span><span>Nel browser</span>
+    </div>
+  </div>
+
+  <!-- INDICE -->
+  <section class="index" id="progetti">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2 class="display">Tre progetti,<br>due mondi.</h2>
+        <p>Due app mobile e un gioco, tutti in sviluppo attivo. Ognuno con la sua identità, tutti con gli stessi principi.</p>
+      </div>
+      <div class="rows reveal">
+        <a class="row" href="#senhal"><span class="n">01</span><span class="name">Senhal</span><span class="cat">App mobile · Android</span><span class="badge b-test">In test</span><span class="arr">→</span></a>
+        <a class="row" href="#regali"><span class="n">02</span><span class="name">App regali</span><span class="cat">App mobile · Android</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
+        <a class="row" href="#gioco"><span class="n">03</span><span class="name">Gioco container</span><span class="cat">Gioco · Browser</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIA: APP MOBILE -->
+  <div class="cat-band" id="app">
+    <div class="wrap reveal">
+      <span class="num">01</span>
+      <h2 class="display">App mobile</h2>
+      <p>Strumenti personali per Android, discreti per natura: le informazioni appartengono a chi le scrive.</p>
+    </div>
+  </div>
+
+  <section class="panel p-senhal" id="senhal">
+    <div class="wrap">
+      <div class="reveal">
+        <img class="logo" src="img/senhal-scritta.svg" alt="Senhal">
+        <div class="chips"><span class="chip hot">In fase di test</span><span class="chip">Android</span><span class="chip">18+</span></div>
+        <h3 class="claim display">Annota.<br>Ascoltati.<br><span>Chiudi a chiave.</span></h3>
+        <p class="lead">Il diario personale per la vita di coppia, la salute intima e il ciclo mestruale.
+          Il nome richiama i trovatori occitani, che indicavano la persona amata con un nome in codice.</p>
+        <ul class="feats">
+          <li><b>Offline e cifrata</b>Nessuna connessione, accesso protetto da codice.</li>
+          <li><b>Modalità discreta</b>Con un tocco diventa un'agenda neutra.</li>
+          <li><b>Ciclo e salute</b>Previsioni basate su criteri medici riconosciuti.</li>
+        </ul>
+        <p class="note">Riservata a persone maggiorenni · Disponibile a breve</p>
+      </div>
+      <div class="stage reveal">
+        <div class="phone"><video src="video/senhal-teaser.mp4" poster="video/senhal-poster.jpg" muted loop playsinline preload="none" aria-label="Teaser di Senhal"></video></div>
+        <button class="sound" type="button">🔇 Attiva l'audio</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel p-regali flip" id="regali">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="brandname">App regali</p>
+        <div class="chips"><span class="chip hot">In sviluppo</span><span class="chip">Android</span><span class="chip">Nome provvisorio</span></div>
+        <h3 class="claim">Mai più<br><mark>solo calzini.</mark></h3>
+        <p class="lead">L'archivio dei regali fatti e ricevuti: cosa, a chi, in quale occasione e insieme a chi.
+          Per non ripetersi mai e scegliere meglio la volta successiva.</p>
+        <ul class="feats">
+          <li><b>Schede persona</b>Gusti, idee e storico dei regali.</li>
+          <li><b>Regali di gruppo</b>Di coppia o in comitiva, con le quote.</li>
+          <li><b>Senza spoiler</b>Pensata per la condivisione in famiglia.</li>
+        </ul>
+        <p class="note">In arrivo</p>
+      </div>
+      <div class="stage reveal">
+        <div class="phone"><video src="video/regali-teaser.mp4" poster="video/regali-poster.jpg" muted loop playsinline preload="none" aria-label="Teaser dell'app regali"></video></div>
+        <button class="sound" type="button">🔇 Attiva l'audio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIA: GIOCHI -->
+  <div class="cat-band" id="giochi">
+    <div class="wrap reveal">
+      <span class="num">02</span>
+      <h2 class="display">Giochi</h2>
+      <p>Nessuna installazione e nessun account: basta un link. Ambienti generati dal codice, diversi a ogni partita.</p>
+    </div>
+  </div>
+
+  <section class="panel p-game" id="gioco">
+    <div class="bg"><img src="img/horror.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="content reveal">
+        <div class="chips"><span class="chip hot">Horror · In sviluppo</span><span class="chip">Browser</span><span class="chip">Titolo provvisorio</span></div>
+        <h3 class="claim display">Gioco container<br><span>Un edificio.<br>Molte storie.</span></h3>
+        <p class="lead">Un gioco in 3D ambientato in uno studentato di moduli prefabbricati, ricostruito in modo
+          procedurale a ogni partita. Più modalità condividono lo stesso edificio.</p>
+        <ul class="feats">
+          <li><b>Horror</b>In prima persona, da soli, di notte.</li>
+          <li><b>In compagnia</b>Codice stanza, ognuno dal suo computer.</li>
+          <li><b>Mai uguale</b>L'edificio cambia a ogni partita.</li>
+        </ul>
+        <a class="btn btn-light" href="https://matto-dv.github.io/gioco-container-sito/">Apri il gioco →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMERI -->
+  <section class="stats">
+    <div class="wrap reveal">
+      <div class="stat"><b>2</b><span>app per Android</span></div>
+      <div class="stat"><b>1</b><span>gioco nel browser</span></div>
+      <div class="stat"><b>0</b><span>account obbligatori</span></div>
+      <div class="stat"><b>0</b><span>pubblicità</span></div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <div class="wrap reveal">
+      <p class="kicker">Contatti</p>
+      <h2 class="display">Provale<br>in anteprima.</h2>
+      <p>Cerco persone per i test delle app. Per partecipare, segnalare un problema o proporre una collaborazione:</p>
+      <div class="actions"><a class="btn btn-accent" href="https://github.com/canesciolto0">Scrivimi su GitHub ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 canesciolto0</span>
+    <span>Progetti in sviluppo: funzioni e nomi possono cambiare.</span>
+  </div>
+</footer>
+
+<script>
+  // intestazione piena dopo l'apertura
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // comparsa dei blocchi allo scorrimento
+  const rv = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+
+  // teaser: partono senza audio quando sono visibili; il pulsante o un tocco attiva l'audio
+  const vo = new IntersectionObserver(es => es.forEach(e =>
+    e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()
+  ), { threshold: 0.4 });
+  document.querySelectorAll('.stage').forEach(stage => {
+    const v = stage.querySelector('video'), b = stage.querySelector('.sound');
+    const toggle = () => {
+      v.muted = !v.muted; if (v.paused) v.play();
+      b.textContent = v.muted ? "🔇 Attiva l'audio" : "🔊 Audio attivo";
+    };
+    vo.observe(v); v.addEventListener('click', toggle); b.addEventListener('click', toggle);
+  });
+</script>
+</body>
+</html>
