@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>canesciolto0 · App mobile e giochi</title>
-<meta name="description" content="Portfolio di app mobile e giochi indipendenti: Senhal, App regali, Container Stories.">
+<title>canesciolto0 · Giochi e app mobile</title>
+<meta name="description" content="Portfolio di app mobile e giochi indipendenti: Container Stories, Senhal, App regali.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,18 +42,18 @@
   nav a.cta:hover{background:#fff}
 
   /* ---------- apertura ---------- */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;
     background:
       radial-gradient(700px 500px at 78% 40%,rgba(255,107,74,.20),transparent 65%),
       radial-gradient(600px 500px at 95% 90%,rgba(71,67,216,.28),transparent 70%),
       radial-gradient(500px 400px at 60% 10%,rgba(217,168,154,.14),transparent 70%)}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%}
+  .hero .wrap{width:100%}
   .hero .kicker{color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:12px}
   .hero .kicker::before{content:"";width:28px;height:2px;background:var(--accent)}
-  .hero h1{font-size:clamp(54px,6.4vw,96px);margin:0 0 28px}
+  .hero h1{font-size:clamp(60px,9.4vw,150px);margin:0 0 32px}
   .hero h1 em{font-style:normal;color:var(--accent)}
-  .hero .sub{font-size:19px;color:var(--muted);max-width:500px;margin:0 0 40px}
+  .hero .sub{font-size:20px;color:var(--muted);max-width:620px;margin:0 0 44px}
   .actions{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:15px;
     transition:transform .15s,background .15s,border-color .15s}
@@ -63,20 +63,6 @@
   .btn-line{border:1.5px solid rgba(255,255,255,.22)}
   .btn-line:hover{border-color:rgba(255,255,255,.5)}
 
-  .collage{position:relative;height:620px}
-  .collage .ph{position:absolute;width:215px;aspect-ratio:9/19.5;border-radius:34px;overflow:hidden;background:#000;
-    border:8px solid #050506;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
-  .collage .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
-  .collage .p1{left:24%;top:10px;transform:rotate(-7deg);z-index:2}
-  .collage .p2{right:0;top:80px;transform:rotate(6deg);z-index:3}
-  .collage .game{position:absolute;left:0;bottom:30px;width:60%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;
-    z-index:4;box-shadow:0 30px 70px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.14);transform:rotate(-4deg)}
-  .collage .game img{width:100%;height:100%;object-fit:cover;filter:brightness(1.6) contrast(1.05)}
-  .sticker{position:absolute;z-index:4;font-family:var(--display);text-transform:uppercase;font-size:20px;line-height:1;
-    padding:12px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-  .st1{left:14%;top:0;background:#d9a89a;color:#2b2230;transform:rotate(-9deg)}
-  .st2{right:-6px;top:50px;background:#ffcc33;color:#17163a;transform:rotate(7deg)}
-  .st3{left:4%;bottom:8px;z-index:5;background:var(--text);color:var(--ink);transform:rotate(-3deg)}
 
   /* ---------- nastro ---------- */
   .ticker{background:var(--accent);color:var(--ink);overflow:hidden;border-block:1px solid rgba(0,0,0,.2)}
@@ -211,8 +197,6 @@
     nav a:not(.cta){display:none}
     .hero{min-height:auto;padding:110px 0 70px}
     .hero .wrap{grid-template-columns:1fr}
-    .collage{height:520px;max-width:520px;width:100%;margin:10px auto 0}
-    .collage .ph{width:190px}
     .head,.cat-band .wrap{flex-direction:column;align-items:flex-start;gap:12px}
     .cat-band p{margin:0}
     .row{grid-template-columns:44px 1fr auto;row-gap:6px}
@@ -229,9 +213,6 @@
     .stat:nth-child(3){border-left:0;padding-left:0}
   }
   @media (max-width:520px){
-    .collage{height:440px}
-    .collage .ph{width:165px;border-radius:26px;border-width:6px}
-    .sticker{font-size:16px;padding:9px 12px}
   }
 </style>
 </head>
@@ -241,8 +222,8 @@
   <div class="wrap">
     <a class="brand" href="#top"><b>C</b>canesciolto0</a>
     <nav>
-      <a href="#app">App mobile</a>
       <a href="#giochi">Giochi</a>
+      <a href="#app">App mobile</a>
       <a href="#progetti">Progetti</a>
       <a class="cta" href="#contatti">Contatti</a>
     </nav>
@@ -254,22 +235,14 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="kicker">Portfolio · App mobile e giochi</p>
-        <h1 class="display">Software<br>che rispetta<br><em>chi lo usa.</em></h1>
-        <p class="sub">Progetto e sviluppo app per Android e giochi per il browser. Dati sul dispositivo,
+        <p class="kicker">Portfolio · Giochi e app mobile</p>
+        <h1 class="display">Software che rispetta<br><em>chi lo usa.</em></h1>
+        <p class="sub">Progetto e sviluppo giochi per il browser e app per Android. Dati sul dispositivo,
           nessun account obbligatorio, nessuna pubblicità.</p>
         <div class="actions">
           <a class="btn btn-accent" href="#progetti">Scopri i progetti ↓</a>
           <a class="btn btn-line" href="#contatti">Prova in anteprima</a>
         </div>
-      </div>
-      <div class="collage" aria-hidden="true">
-        <div class="game"><img src="img/horror.jpg" alt=""></div>
-        <div class="ph p1"><img src="img/senhal.jpg" alt=""></div>
-        <div class="ph p2"><img src="img/regali-app.jpg" alt=""></div>
-        <span class="sticker st1">Senhal</span>
-        <span class="sticker st2">App regali</span>
-        <span class="sticker st3">Container Stories</span>
       </div>
     </div>
   </section>
@@ -277,8 +250,8 @@
   <!-- NASTRO -->
   <div class="ticker" aria-hidden="true">
     <div class="track">
-      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Android</span><span>Nel browser</span>
-      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Android</span><span>Nel browser</span>
+      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Nel browser</span><span>Android</span>
+      <span>Privacy fin dal progetto</span><span>Nessun account</span><span>Nessuna pubblicità</span><span>Dati sul dispositivo</span><span>Nel browser</span><span>Android</span>
     </div>
   </div>
 
@@ -287,12 +260,39 @@
     <div class="wrap">
       <div class="head reveal">
         <h2 class="display">Tre progetti,<br>due mondi.</h2>
-        <p>Due app mobile e un gioco, tutti in sviluppo attivo. Ognuno con la sua identità, tutti con gli stessi principi.</p>
+        <p>Un gioco e due app mobile, tutti in sviluppo attivo. Ognuno con la sua identità, tutti con gli stessi principi.</p>
       </div>
       <div class="rows reveal">
-        <a class="row" href="#senhal"><span class="n">01</span><span class="name">Senhal</span><span class="cat">App mobile · Android</span><span class="badge b-test">In test</span><span class="arr">→</span></a>
-        <a class="row" href="#regali"><span class="n">02</span><span class="name">App regali</span><span class="cat">App mobile · Android</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
-        <a class="row" href="#gioco"><span class="n">03</span><span class="name">Container Stories</span><span class="cat">Gioco · Browser</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
+        <a class="row" href="#gioco"><span class="n">01</span><span class="name">Container Stories</span><span class="cat">Gioco · Browser</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
+        <a class="row" href="#senhal"><span class="n">02</span><span class="name">Senhal</span><span class="cat">App mobile · Android</span><span class="badge b-test">In test</span><span class="arr">→</span></a>
+        <a class="row" href="#regali"><span class="n">03</span><span class="name">App regali</span><span class="cat">App mobile · Android</span><span class="badge b-dev">In sviluppo</span><span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIA: GIOCHI -->
+  <div class="cat-band" id="giochi">
+    <div class="wrap reveal">
+      <span class="num">01</span>
+      <h2 class="display">Giochi</h2>
+      <p>Nessuna installazione e nessun account: basta un link. Ambienti generati dal codice, diversi a ogni partita.</p>
+    </div>
+  </div>
+
+  <section class="panel p-game" id="gioco">
+    <div class="bg"><img src="img/horror.jpg" alt="" loading="lazy"></div>
+    <div class="wrap">
+      <div class="content reveal">
+        <div class="chips"><span class="chip hot">Horror · In sviluppo</span><span class="chip">Browser</span><span class="chip">Titolo provvisorio</span></div>
+        <h3 class="claim display">Container Stories<br><span>Un edificio.<br>Molte storie.</span></h3>
+        <p class="lead">Un gioco in 3D ambientato in uno studentato di moduli prefabbricati, ricostruito in modo
+          procedurale a ogni partita. Più modalità condividono lo stesso edificio.</p>
+        <ul class="feats">
+          <li><b>Horror</b>In prima persona, da soli, di notte.</li>
+          <li><b>In compagnia</b>Codice stanza, ognuno dal suo computer.</li>
+          <li><b>Mai uguale</b>L'edificio cambia a ogni partita.</li>
+        </ul>
+        <a class="btn btn-light" href="https://matto-dv.github.io/gioco-container-sito/">Apri il gioco →</a>
       </div>
     </div>
   </section>
@@ -300,7 +300,7 @@
   <!-- CATEGORIA: APP MOBILE -->
   <div class="cat-band" id="app">
     <div class="wrap reveal">
-      <span class="num">01</span>
+      <span class="num">02</span>
       <h2 class="display">App mobile</h2>
       <p>Strumenti personali per Android, discreti per natura: le informazioni appartengono a chi le scrive.</p>
     </div>
@@ -350,38 +350,11 @@
     </div>
   </section>
 
-  <!-- CATEGORIA: GIOCHI -->
-  <div class="cat-band" id="giochi">
-    <div class="wrap reveal">
-      <span class="num">02</span>
-      <h2 class="display">Giochi</h2>
-      <p>Nessuna installazione e nessun account: basta un link. Ambienti generati dal codice, diversi a ogni partita.</p>
-    </div>
-  </div>
-
-  <section class="panel p-game" id="gioco">
-    <div class="bg"><img src="img/horror.jpg" alt="" loading="lazy"></div>
-    <div class="wrap">
-      <div class="content reveal">
-        <div class="chips"><span class="chip hot">Horror · In sviluppo</span><span class="chip">Browser</span><span class="chip">Titolo provvisorio</span></div>
-        <h3 class="claim display">Container Stories<br><span>Un edificio.<br>Molte storie.</span></h3>
-        <p class="lead">Un gioco in 3D ambientato in uno studentato di moduli prefabbricati, ricostruito in modo
-          procedurale a ogni partita. Più modalità condividono lo stesso edificio.</p>
-        <ul class="feats">
-          <li><b>Horror</b>In prima persona, da soli, di notte.</li>
-          <li><b>In compagnia</b>Codice stanza, ognuno dal suo computer.</li>
-          <li><b>Mai uguale</b>L'edificio cambia a ogni partita.</li>
-        </ul>
-        <a class="btn btn-light" href="https://matto-dv.github.io/gioco-container-sito/">Apri il gioco →</a>
-      </div>
-    </div>
-  </section>
-
   <!-- NUMERI -->
   <section class="stats">
     <div class="wrap reveal">
-      <div class="stat"><b>2</b><span>app per Android</span></div>
       <div class="stat"><b>1</b><span>gioco nel browser</span></div>
+      <div class="stat"><b>2</b><span>app per Android</span></div>
       <div class="stat"><b>0</b><span>account obbligatori</span></div>
       <div class="stat"><b>0</b><span>pubblicità</span></div>
     </div>
